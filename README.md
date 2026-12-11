@@ -114,3 +114,25 @@ npm run dev    # Runs React Vite app on http://localhost:5173
 ## Demo Credentials
 - **Email:** `demo@expiryalert.io`
 - **Password:** `Password123!`
+
+## Deployment
+
+The frontend is configured for Vercel in `frontend/vercel.json`, and the API service is described by the Render Blueprint in `render.yaml`.
+
+### Vercel frontend
+
+- Set the project root directory to `frontend`.
+- Set `VITE_API_URL` to the deployed API URL, including `/api` (for example, `https://<render-service>.onrender.com/api`).
+- Redeploy after changing environment variables.
+
+### Render API
+
+Use `backend` as the root directory, `npm ci` as the build command, and `npm start` as the start command. Configure these environment variables in Render:
+
+- `MONGO_URI`: MongoDB Atlas connection string.
+- `JWT_SECRET`: a strong secret; Render can generate one.
+- `JWT_EXPIRE`: `7d`.
+- `CLIENT_URL`: the production Vercel URL, for CORS.
+- `NODE_ENV`: `production`.
+
+Do not commit `.env` files or production secrets.
